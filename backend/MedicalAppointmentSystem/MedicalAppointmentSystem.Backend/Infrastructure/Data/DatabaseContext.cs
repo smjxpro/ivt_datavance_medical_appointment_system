@@ -5,9 +5,9 @@ namespace MedicalAppointmentSystem.Backend.Infrastructure.Data;
 
 public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbContext(options)
 {
-    DbSet<Appointment> Appointments { get; set; }
-    DbSet<Doctor> Doctors { get; set; }
-    DbSet<Patient> Patients { get; set; }
-    DbSet<Medicine> Medicines { get; set; }
-    DbSet<PrescriptionDetail> PrescriptionDetails { get; set; }
+    public DbSet<Appointment> Appointments { get; set; }
+    public DbSet<Doctor> Doctors { get; set; }
+    public DbSet<Patient> Patients { get; set; }
+    public DbSet<Medicine> Medicines { get; set; }
+    public DbSet<PrescriptionDetail> PrescriptionDetails { get; set; }
 }

@@ -1,3 +1,7 @@
 namespace MedicalAppointmentSystem.Backend.Domain.Entities;
 
-public class Medicine { }
+public class Medicine
+{ 
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
