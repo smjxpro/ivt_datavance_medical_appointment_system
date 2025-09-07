@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace MedicalAppointmentSystem.Backend.Features.Appointments;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class AppointmentsController(IServiceProvider sp) : ControllerBase
 {
     [HttpGet]
@@ -12,6 +12,15 @@ public class AppointmentsController(IServiceProvider sp) : ControllerBase
     {
         var handler = ActivatorUtilities.CreateInstance<GetAppointmentPage.Handler>(sp);
         var result = await handler.HandleAsync(dto);
+
+        return Ok(result);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<AppointmentDto>> Get(int id)
+    {
+        var handler = ActivatorUtilities.CreateInstance<GetAppointmentById.Handler>(sp);
+        var result = await handler.HandleAsync(id);
 
         return Ok(result);
     }
@@ -29,6 +38,10 @@ public class AppointmentsController(IServiceProvider sp) : ControllerBase
     public async Task<ActionResult<AppointmentDto>> Put(int id, [FromBody] AppointmentDto dto)
     {
         var handler = ActivatorUtilities.CreateInstance<UpdateAppointment.Handler>(sp);
+
+        foreach(var prescriptionDetail in dto.PrescriptionDetails) {
+            System.Console.WriteLine("************ prescriptionDetail", prescriptionDetail.StartDate.ToString());
+        }
         var result = await handler.HandleAsync(id, dto);
 
         return Ok(result);
@@ -42,6 +55,5 @@ public class AppointmentsController(IServiceProvider sp) : ControllerBase
 
         return NoContent();
     }
-
 
 }

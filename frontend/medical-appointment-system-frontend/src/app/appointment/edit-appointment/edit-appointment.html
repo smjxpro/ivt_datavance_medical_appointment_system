@@ -1,0 +1,85 @@
+<div id="add" class="card shadow-lg border-0 rounded-4 p-5 mx-auto" style="max-width: 800px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary m-0">
+      <i class="bi bi-calendar-check me-2"></i>Edit Appointment
+    </h2>
+  </div>
+
+  <form [formGroup]="editAppointmentForm" (ngSubmit)="editAppointment()">
+
+    <!-- Patient -->
+    <div class="row g-4">
+      <div class="col-md-6 mb-3">
+        <label for="patient" class="form-label fw-semibold">Patient</label>
+        <select class="form-select form-select-lg shadow-sm rounded-3" 
+                formControlName="patientId" id="patient">
+          <option [ngValue]="undefined" disabled>Select patient</option>
+          @for (patient of patients; track patient.id) {
+          <option [ngValue]="patient.id">{{ patient.name }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Doctor -->
+      <div class="col-md-6 mb-3">
+        <label for="doctor" class="form-label fw-semibold">Doctor</label>
+        <select class="form-select form-select-lg shadow-sm rounded-3" 
+                formControlName="doctorId" id="doctor">
+          <option [ngValue]="undefined" disabled>Select doctor</option>
+          @for (doctor of doctors; track doctor.id) {
+          <option [ngValue]="doctor.id">{{ doctor.name }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Date -->
+      <div class="col-md-6 mb-3">
+        <label for="date" class="form-label fw-semibold">Date</label>
+        <input type="date" class="form-control form-control-lg shadow-sm rounded-3" 
+               formControlName="date" id="date" />
+      </div>
+
+      <!-- Visit Type -->
+      <div class="col-md-6 d-flex align-items-center flex-wrap mb-3">
+        <label class="form-label fw-semibold me-3 mb-2">Visit Type:</label>
+        @for (visitType of visitTypes; track visitType) {
+        <div class="form-check form-check-inline align-items-center me-3 mb-2">
+          <input class="form-check-input" type="radio" [id]="'visitType_' + visitType"
+                 formControlName="visitType" [value]="visitType" />
+          <label class="form-check-label ms-1 mb-0" [for]="'visitType_' + visitType">
+            {{ visitType ===0 ? 'First' : 'Follow Up' }}
+          </label>
+        </div>
+        }
+      </div>
+
+      <!-- Notes -->
+      <div class="col-12 mb-3">
+        <label for="notes" class="form-label fw-semibold">Notes</label>
+        <textarea class="form-control form-control-lg shadow-sm rounded-3" 
+                  formControlName="notes" id="notes" rows="3"></textarea>
+      </div>
+
+      <!-- Diagnosis -->
+      <div class="col-12 mb-3">
+        <label for="diagnosis" class="form-label fw-semibold">Diagnosis</label>
+        <textarea class="form-control form-control-lg shadow-sm rounded-3" 
+                  formControlName="diagnosis" id="diagnosis" rows="3"></textarea>
+      </div>
+
+      <!-- Submit and Cancel -->
+      <div class="col-12 d-flex justify-content-end mt-4">
+        <button type="submit" class="btn btn-primary btn-lg shadow-sm rounded-pill me-3 px-4 py-2"
+                [disabled]="editAppointmentForm.invalid">
+          <i class="bi bi-check-circle me-2"></i>Edit Appointment
+        </button>
+
+        <button type="button" class="btn btn-outline-danger btn-lg shadow-sm rounded-pill px-4 py-2"
+                (click)="cancelEditAppointment()">
+          <i class="bi bi-x-circle me-2"></i>Cancel
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>

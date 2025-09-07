@@ -10,7 +10,7 @@ public static class GetMedicineList
     {
         public async Task<List<MedicineDto>> HandleAsync()
         {
-            var medicines = await context.Medicines.ToListAsync();
+            var medicines = await context.Medicines.AsNoTracking().ToListAsync();
 
             return mapper.Map<List<MedicineDto>>(medicines);
         }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MedicalAppointmentSystem.Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5471c08c4875329388065f6d1d6dd9d4c93c9c79")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+64c249784e25a438c4f5f2ffd4ff5253e80f7602")]
 [assembly: System.Reflection.AssemblyProductAttribute("MedicalAppointmentSystem.Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MedicalAppointmentSystem.Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

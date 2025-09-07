@@ -1,0 +1,104 @@
+<!-- Appointment Data Table -->
+@if (appointmentPage) {
+<div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold m-0"><i class="bi bi-table"></i> Appointments</h2>
+    </div>
+
+    <!-- Filters -->
+    <div class="col-md-12 d-flex align-items-center gap-3 flex-wrap mb-3">
+        <div class="col-md-4">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i> Search</span>
+                <input type="text" class="form-control" placeholder="Search patient, doctor..." aria-label="Search"
+                    [(ngModel)]="searchKeyword" (input)="searchAppointments($event.target.value)" />
+            </div>
+        </div>
+        <span class="fw-semibold">Filters:</span>
+
+        <!-- Doctor Filter -->
+        <select #doctorFilter class="form-select form-select-sm" style="width: auto;" (change)="filterAppointmentsByDoctor($event)">
+            <option selected disabled>Filter by Doctor</option>
+            @for (doctor of doctors; track doctor.id) {
+            <option value="{{ doctor.id }}" class="text-capitalize">{{ doctor.name }}</option>
+            }
+        </select>
+
+        <!-- Visit Type Filter -->
+        <select #visitTypeFilter class="form-select form-select-sm" style="width: auto;"
+            (change)="filterAppointmentsByVisitType($event)">
+            <option selected disabled>Filter by Visit Type</option>
+            @for (visitType of visitTypes; track visitType) {
+            <option [ngValue]="visitType">{{ visitType }}</option>
+            }
+        </select>
+
+        <!-- clear filters -->
+        <div class="col-md-2">
+            <button type="button" class="btn btn-danger btn-sm" (click)="clearFilters(doctorFilter, visitTypeFilter)">
+                <i class="bi bi-x-lg"></i> Clear Filters
+            </button>
+        </div>
+
+        <div class="col-md-2">
+            <button type="button" class="btn btn-success btn-lg" (click)="navigateToAddAppointment()">
+                <i class="bi bi-plus-lg"></i> Add Appointment
+            </button>
+        </div>
+
+    </div>
+
+
+
+
+    <!-- Appointment Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Visit Type</th>
+                    <th>Diagnosis</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (appointment of appointmentPage.items; track appointment) {
+                <tr>
+                    <td class="fw-semibold"><a [routerLink]="['/appointments', 'view', appointment.id]">{{
+                            appointment.patient.name }}</a></td>
+                    <td>{{ appointment.doctor.name }}</td>
+                    <td>{{ appointment.date | date:'dd-MMM-yyyy' }}</td>
+                    <td>
+                        <span class="badge" [class.bg-primary]="appointment.visitType === 0"
+                            [class.bg-danger]="appointment.visitType === 1">
+                            {{ visitTypes[appointment.visitType] }}
+                        </span>
+                    </td>
+                    <td>{{ appointment.diagnosis }}</td>
+                    <td class="text-center">
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-outline-primary"
+                                [routerLink]="['/appointments', 'edit', appointment.id]">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+
+                            <button class="btn btn-sm btn-outline-danger" (click)="deleteAppointment(appointment)">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                            <button class="btn btn-sm btn-outline-info" (click)="downloadPrescriptions(appointment.id)">
+                                <i class="bi bi-cloud-arrow-down"></i> Download
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+} @else {
+<h1 class="text-center mt-5"><i class="bi bi-hourglass-split"></i> Loading Appointments...</h1>
+}

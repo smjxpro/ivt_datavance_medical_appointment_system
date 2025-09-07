@@ -1,0 +1,39 @@
+name: medical-appointment-system
+
+services:
+  db:
+    image: postgres:17
+    ports:
+      - "8432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/MedicalAppointmentSystem/MedicalAppointmentSystem.Backend/Dockerfile
+    image: smjxpro/medical-appointment-system-backend
+    ports:
+      - "8400:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../frontend/medical-appointment-system-frontend/
+      dockerfile: Dockerfile
+    image: smjxpro/medical-appointment-system-frontend
+    ports:
+      - "8480:8080"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:

@@ -8,6 +8,8 @@ public class DatabaseSeeder
     public static void SeedDatabase(DatabaseContext context)
     {
         // context.Database.EnsureCreated();
+        // context.Database.EnsureDeleted();
+        // context.Database.EnsureCreated();
 
         context.Database.Migrate();
 

@@ -12,6 +12,10 @@ public static class CreateAppointment
         public int PatientId { get; set; }
         public DateTime Date { get; set; }
         public VisitType VisitType { get; set; }
+
+        public string Diagnosis { get; set; }
+
+        public string Notes { get; set; }
         public List<PrescriptionDetailDto> PrescriptionDetails { get; set; }
     }
 
@@ -19,15 +23,8 @@ public static class CreateAppointment
     {
         public async Task<AppointmentDto> HandleAsync(CreateAppointmentRequestDto request)
         {
-            var appointment = new Appointment
-            {
-                DoctorId = request.DoctorId,
-                PatientId = request.PatientId,
-                Date = request.Date,
-                VisitType = request.VisitType,
-                PrescriptionDetails = mapper.Map<List<PrescriptionDetail>>(request.PrescriptionDetails)
-            };
-
+            var appointment = mapper.Map<Appointment>(request);
+            appointment.Date = appointment.Date.ToUniversalTime();
             context.Appointments.Add(appointment);
             await context.SaveChangesAsync();
             return mapper.Map<AppointmentDto>(appointment);

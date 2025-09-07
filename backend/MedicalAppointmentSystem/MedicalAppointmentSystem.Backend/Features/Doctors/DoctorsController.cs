@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace MedicalAppointmentSystem.Backend.Features.Doctors;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class DoctorsController(IServiceProvider sp) : ControllerBase
 {
     [HttpGet]
